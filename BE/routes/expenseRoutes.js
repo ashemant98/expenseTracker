@@ -1,13 +1,13 @@
-const express = require("express");
-const authMiddleware = require("../middlewares/auth");
-const {
-  addExpenseController,
-  getAllExpense,
-} = require("../controllers/expenseController");
+// const express = require("express");
+// const authMiddleware = require("../middlewares/auth");
+// const {
+//   addExpenseController,
+//   getAllExpense,
+// } = require("../controllers/expenseController");
 
-const router = express.Router();
+// const router = express.Router();
 
-router.post("/addExpense", authMiddleware, addExpenseController);
-router.get("/getExpense", authMiddleware, getAllExpense);
+// router.post("/addExpense", authMiddleware, addExpenseController);
+// router.get("/getExpense", authMiddleware, getAllExpense);
 
-module.exports = router;
+// module.exports = router;

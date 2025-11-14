@@ -1,12 +1,14 @@
-const mongoose = require("mongoose");
+import { Pool } from "pg";
+import { configDotenv } from "dotenv";
 
-const connectDb = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URL);
-  } catch (e) {
-    console.log("Error in connecting to db");
-    throw e;
-  }
-};
+configDotenv();
 
-module.exports = connectDb;
+export const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+});
+
+pool
+  .connect()
+  .then(() => console.log("Connected to PostgreSQL"))
+  .catch((err) => console.error(" DB connection error:", err));

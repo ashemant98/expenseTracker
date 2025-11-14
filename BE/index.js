@@ -1,29 +1,25 @@
-const express = require("express");
+import express from "express";
 const app = express();
-const dotenv = require("dotenv");
-const userRoute = require("./routes/userRoutes");
-const connectDb = require("./utils/connectDb");
+import { configDotenv } from "dotenv";
+import cors from "cors";
+import userRoute from "./routes/userRoutes.js";
 
-dotenv.config();
+configDotenv();
 
 const PORT = process.env.PORT || 4000;
 
+app.use(cors());
 app.use(express.json());
 
 app.use("/api/v1/test", userRoute);
 app.use("/api/v1/user", userRoute);
 
-const startserver = async () => {
-  try {
-    await connectDb();
-    console.log("db connected");
-    app.listen(PORT, () => {
-      console.log("server is running on port " + PORT);
-    });
-  } catch (e) {
-    console.log("error");
-    console.log(e);
-  }
-};
+// app.use("*", (req, res) => {
+//   res.status(404).json({
+//     message: "Route not found",
+//   });
+// });
 
-startserver();
+app.listen(PORT, () => {
+  console.log(`server is running on port ${PORT}`);
+});
